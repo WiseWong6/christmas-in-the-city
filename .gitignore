@@ -1,0 +1,10 @@
+# Track the browser source and its documentation only.
+*
+!/.gitignore
+!/README.md
+!/index.html
+!/*.js
+!/漫游/
+!/漫游/index.html
+!/漫游/*.js
+!/漫游/tour.css

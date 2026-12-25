@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>圣诞的城市</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#243634;color:#fff7e3}
+body{font:14px -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+[hidden]{display:none!important}#scene,#loading,.layer{position:absolute;top:0;left:0;width:100%;height:100%}
+#scene{touch-action:none;cursor:grab}
+#loading{display:flex;align-items:center;justify-content:center;text-align:center;flex-direction:column;background:linear-gradient(transparent 45%,rgba(17,38,34,.91) 100%);padding-top:54vh}
+h1,h2,p{margin:0}#loading h1{font:normal 38px "Songti SC",serif;letter-spacing:8px;text-indent:8px}
+#loading i{font:italic 17px Georgia,serif;letter-spacing:.9px;color:#f9d79b}#loading p{font-size:14px;margin:14px 0 7px;letter-spacing:2px}#loading small{font-size:12px;color:#fff2d9}
+</style>
+<link rel="stylesheet" href="./tour.css">
+</head>
+<body>
+<canvas id="scene" aria-label="圣诞的城市三维街景，拖动环顾，方向键或摇杆行走" aria-busy="true"></canvas>
+<section id="loading" role="status">
+  <i>La Città di Natale</i><h1>圣诞的城市</h1>
+  <p>沿着雪巷，走过八处街景</p>
+  <small id="stage">正在打开城市，若长时间没有响应请重新打开</small>
+  <p id="retry" hidden><a class="enamel" href="./index.html">重试</a>　<a class="enamel" href="../index.html">返回取景器</a></p>
+</section>
+<div id="hud" class="layer" hidden>
+  <div class="top">
+    <button id="station" class="enamel" aria-haspopup="dialog" aria-controls="guide" title="打开地图">
+      <span id="place">大教堂广场</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg>
+    </button>
+    <div class="tools">
+      <button class="enamel round" id="light" aria-label="入夜" title="入夜">
+        <svg viewBox="0 0 24 24" id="moon"><path d="M19.8 14.9A8.7 8.7 0 0 1 9.1 4.2 8.9 8.9 0 1 0 19.8 14.9Z"/><path d="M16.8 2v6m-3-3h6M21 9v3m-1.5-1.5h3"/></svg>
+        <svg viewBox="0 0 24 24" id="sun" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg>
+      </button>
+      <button class="enamel round" id="clean" aria-label="净屏，轻点恢复" title="净屏">
+        <svg viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="1"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="hint" class="enamel" role="status">左下摇杆行走 · 拖动画面环顾</div>
+  <div class="bottom">
+    <div id="stick" aria-label="拖动摇杆行走">
+      <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" stroke-dasharray="1 4.78"/><path d="m45 18 5-6 5 6m-10 64 5 6 5-6M18 45l-6 5 6 5m64-10 6 5-6 5"/></svg>
+      <div id="thumb"></div>
+    </div>
+    <button id="fly" class="enamel">
+      <svg viewBox="0 0 24 24"><path d="M3 10 22 3l-7 18-4-8ZM11 13 22 3"/></svg>
+      <span>飞越</span>
+    </button>
+  </div>
+</div>
+<section id="guide" class="layer" role="dialog" aria-modal="true" aria-labelledby="mapTitle" hidden>
+  <div id="paper">
+    <header><div><h2 id="mapTitle">圣诞的城市</h2><i>La Città di Natale</i></div>
+      <button class="round" id="close" aria-label="关闭地图"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    </header>
+    <div id="map">
+      <svg viewBox="-212 -177 425 415" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#a9c9c3" d="M-193 50h79V10h8v40h79v28h-166Z"/>
+        <path id="roads" d="M-196-142H198M-196-36H198M-196 12h82m8 0h304M-196 94H198M-196 152H198M-196 195H198M-161-32V223M-61-32V223M-38-143V225M37-143V225M172-143V225M73-142V95M-119 47h18"/>
+        <path id="blocks"></path>
+        <path class="compass" d="M181-113l7-33 7 33-7-5Z"/>
+        <text x="188" y="-150" text-anchor="middle">N</text>
+      </svg>
+      <div id="markers"></div><div id="here" hidden></div>
+    </div>
+    <div id="directory"></div>
+    <footer><span id="mapNote">点选地标，直接抵达街口</span><a id="studio" href="../index.html?film">返回取景器</a></footer>
+  </div>
+</section>
+<script defer src="./welcome.js" data-scene="../engine.js ../basilica.js ../palazzo.js ../life.js ../atelier.js ../details.js ../passi.js ../walkers.js ../giardino.js ../roma.js ../promeneurs.js ../pincio.js ../stairs.js ../architecture.js ../churches.js ../figures.js ../neighborhood.js ../bosco.js ../compagnia.js ../portici.js ../galleria.js ../laguna.js ../mercanti.js ../alpina.js ../winter.js ../pavement.js ../giostra.js ../mercatino.js ../city.js ../montaggio.js ../camera.js"></script>
+<script defer src="./renderer.js"></script>
+<script defer src="./streets.js"></script>
+<script defer src="./tour.js"></script>
+</body>
+</html>

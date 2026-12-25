@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>圣诞邮城 · Cartoline di Natale</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:#1b1c1a;color:#eee8dc;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+body{background:radial-gradient(ellipse at center,#34332f,#191a19 85%)}[hidden]{display:none!important}
+canvas{display:block;position:absolute;inset:0;margin:auto;height:min(100dvh,177.7778vw);width:min(56.25dvh,100vw);touch-action:none}
+body.wide canvas{height:100%;width:100%;cursor:grab}
+#wait{position:absolute;top:48%;width:100%;text-align:center;letter-spacing:4px}
+button,select{font:inherit;color:inherit;border:none;cursor:pointer;background:none;padding:0}button:hover,button:focus-visible{color:#ffcd8b}
+button{transition:color .2s,background .2s}aside{position:absolute;left:clamp(26px,5.5vw,140px);top:50%;transform:translateY(-50%);width:181px;z-index:2}
+.seal{color:#d5af79;display:flex;align-items:center;gap:10px;letter-spacing:.45px;font:italic 15px Georgia,serif}
+.seal svg{height:42px;width:37px}
+h1{font:normal 33px/1.1 "Songti SC",serif;letter-spacing:6px;margin:18px 0 32px}
+nav{border-block:1px solid #bfa57738;padding:17px 0}
+nav button{display:flex;align-items:baseline;padding:9px 0;color:#a6a398;letter-spacing:1px;width:100%;text-align:left}nav i{font:14px Georgia,serif;width:37px}
+nav button[aria-current=true]{color:#ffd7a5}nav button[aria-current=true]::after{content:'✦';font-size:10px;margin-left:auto}
+aside .look{display:flex;gap:10px;margin-top:20px}
+.tour{display:block;text-decoration:none;margin-top:17px;color:#d3b485;letter-spacing:1.4px;font-size:13px}.look button,.glass button{font-size:13px;padding:10px 11px;border:1px solid #ddcda745;border-radius:3px;white-space:nowrap}
+.glass{background:#1d1d1be8;color:#fff5e7;border:1px solid #ffe8c127;box-shadow:0 4px 22px #19181025;backdrop-filter:blur(10px);border-radius:6px;padding:7px;display:flex;gap:6px;align-items:center}
+.glass button{border-color:transparent}.glass button:hover{background:#ffffff19}
+#playbar{position:absolute;right:4.4vw;bottom:42px;width:clamp(170px,18vw,309px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;font-size:13px}
+#playbar button{padding:5px 1px}input{accent-color:#ebc08c;width:100%;height:3px;margin:0;cursor:pointer}
+#clock{font:13px Georgia,serif;color:#d3cbbb;font-variant-numeric:tabular-nums}
+#tools{position:absolute;top:22px;left:50%;transform:translateX(-50%);max-width:98%;z-index:2}
+#hint{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;padding:10px 18px;text-align:center;white-space:nowrap;pointer-events:none;letter-spacing:.5px}
+#pins button{font-size:13px;letter-spacing:.5px;position:absolute;transform:translate(-50%,-100%);background:#7c3129;color:#fff6e7;border:1px solid #ffe5b3;padding:7px 11px;border-radius:3px;box-shadow:0 3px 18px #44190653;white-space:nowrap}
+#pins button::after{content:'';width:1px;height:15px;position:absolute;left:50%;bottom:-16px;background:#732819}
+#pins button:hover{background:#32342d;color:white}
+#mobile{display:none}select{padding:7px;max-width:134px}
+body.clean #ui{visibility:hidden}
+@media(max-width:1020px),(max-aspect-ratio:1.25),(max-height:640px){
+aside{display:none}#mobile{display:flex;position:absolute;top:12px;left:50%;transform:translateX(-50%);white-space:nowrap}
+#playbar{right:50%;transform:translateX(50%);padding:8px 14px 15px;background:#201f1ce6;border-radius:6px;bottom:12px;width:min(94vw,390px);gap:9px}
+#hint{white-space:normal;width:max-content;max-width:90vw}#pins button{font-size:11px;padding:4px 6px}
+#tools{gap:0;top:10px}#tools button{font-size:12px;padding:7px}
+@media(max-width:580px){
+#tools{max-width:99vw;padding:3px}#tools button{font-size:11px;padding:6px 5px}
+#pins button{font-size:0;padding:5px 7px}#pins button::before{content:attr(data-num);font:13px Georgia}
+}
+}
+#walkCity{position:absolute;right:4.4vw;top:32px;padding:12px 20px;text-decoration:none;color:#fff0c9;background:#24453f;border:1px solid #d9b97a;border-radius:6px;letter-spacing:2px;z-index:3}
+#walkCity:hover{background:#36584c}
+@media(max-width:1020px),(max-aspect-ratio:1.25),(max-height:640px){
+ #walkCity{top:auto;bottom:calc(106px + env(safe-area-inset-bottom,0px));right:16px;font-size:13px;padding:11px 14px}
+}
+</style>
+</head><body>
+<canvas aria-label="圣诞邮城三维取景器"></canvas><span id="wait">正在绘制雪城</span>
+<div hidden id="ui">
+<section id="film">
+<a id="walkCity" href="./漫游/index.html">进城漫游　→</a>
+<aside><div class="seal"><svg viewBox="0 0 42 48" fill="none" stroke="currentColor"><rect x="1" y="1" width="40" height="46" stroke-dasharray="2 2"/><rect x="5" y="5" width="32" height="38"/><path d="M7 39h28M10 39V26l3-9 3 9 5-15 5 15 3-9 3 9v13M19 39v-7q2-5 4 0v7M21 13V7m-2 2h4m-7 23v-4m10 4v-4"/></svg>Cartoline di Natale</div>
+<h1>圣诞邮城</h1>
+<nav aria-label="八处取景"></nav>
+<div class="look"><button data-go="map">全城俯瞰</button><button data-go="fly">自由取景</button></div><button class="tour" data-go="vantage">换角度看此处　 V</button><button class="tour" data-go="tour">↗　连续飞越全城</button></aside>
+<div id="mobile" class="glass"><select aria-label="选择镜头"></select><button data-go="map">全城俯瞰</button><button data-go="fly">自由取景</button><button data-go="vantage">换角度</button></div>
+<div id="playbar"><button id="play">暂停</button><span id="clock"></span><button id="hide" title="按 H 或轻点画面恢复">净屏</button><input aria-label="影片进度" type="range" min="0" max="1434" step="1" value="0"></div>
+</section>
+<div id="tools" class="glass" hidden><button data-go="film">返回影片</button><button data-go="map">全城俯瞰</button><button data-go="fly">自由取景</button><button data-go="vantage">换角度</button><button data-go="tour">飞越</button><button id="light">入夜</button><button id="reset">复位</button></div>
+<div id="pins" hidden></div><div id="hint" class="glass" hidden></div>
+</div>
+<script src="engine.js"></script><script src="basilica.js"></script><script src="palazzo.js"></script><script src="life.js"></script>
+<script src="atelier.js"></script><script src="details.js"></script><script src="passi.js"></script><script src="walkers.js"></script><script src="giardino.js"></script><script src="roma.js"></script><script src="promeneurs.js"></script><script src="pincio.js"></script><script src="stairs.js"></script>
+<script src="architecture.js"></script><script src="churches.js"></script><script src="figures.js"></script>
+<script src="neighborhood.js"></script><script src="bosco.js"></script><script src="compagnia.js"></script><script src="portici.js"></script><script src="galleria.js"></script><script src="laguna.js"></script><script src="mercanti.js"></script><script src="alpina.js"></script><script src="winter.js"></script><script src="pavement.js"></script><script src="giostra.js"></script><script src="mercatino.js"></script><script src="city.js"></script><script src="montaggio.js"></script><script src="camera.js"></script><script src="play.js"></script>
+</body></html>

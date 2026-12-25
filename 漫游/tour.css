@@ -1,0 +1,76 @@
+:root{--top:0px;--bottom:0px;--left:0px;--right:0px;--edge:18px;--pine:#1e3732;--gold:#efcd94}
+@supports(padding:env(safe-area-inset-top)){
+ :root{--top:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--bottom:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px));--left:var(--safe-area-inset-left,env(safe-area-inset-left,0px));--right:var(--safe-area-inset-right,env(safe-area-inset-right,0px))}
+}
+button{border:none;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+button:focus{outline:2px solid #ce934f;outline-offset:3px}
+button:active{transform:scale(.96)}
+button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#scene:active{cursor:grabbing}
+#retry a{display:inline-block;padding:10px 16px;border-radius:22px;text-decoration:none}
+#hud{pointer-events:none}
+#hud button,#stick{pointer-events:auto}
+.enamel{background:rgba(22,46,42,.91);color:#fff4db;border:1px solid rgba(255,232,187,.72);box-shadow:0 4px 14px rgba(30,22,12,.17),inset 0 0 0 2px #173732,inset 0 0 0 3px rgba(236,201,137,.34)}
+.top,.bottom{position:absolute;display:flex;align-items:center;justify-content:space-between;left:calc(var(--left) + var(--edge));right:calc(var(--right) + var(--edge))}
+.top{top:calc(var(--top) + var(--edge))}
+.tools,#station,#fly,.round{display:flex;align-items:center;justify-content:center}
+.round{width:44px;height:44px;border-radius:50%}
+.tools .round+.round{margin-left:8px}
+#station{height:44px;padding:0 13px 0 16px;border-radius:22px;white-space:nowrap;font:normal 16px "Songti SC",serif;letter-spacing:1px;box-shadow:0 2px 8px rgba(30,22,12,.14)}
+#station svg{width:15px;margin-left:6px;color:var(--gold);stroke-width:2}
+.bottom{bottom:calc(var(--bottom) + 26px);align-items:flex-end}
+#stick{display:flex;align-items:center;justify-content:center;height:108px;width:108px;touch-action:none;cursor:move;position:relative;border:1px solid #fff6dd;background:rgba(30,50,42,.42);border-radius:50%;box-shadow:0 2px 12px #41342027}
+#stick svg{width:100%;height:100%;position:absolute;left:0;top:0;stroke:#fff9e8;stroke-width:1.6;fill:none;pointer-events:none}
+#thumb{width:40%;height:40%;border:2px solid #ffe8b6;border-radius:50%;background:radial-gradient(ellipse at 42% 39%,#47665c,#183b35 70%);box-shadow:0 2px 8px #172e2880,inset 0 0 0 3px #24423d,inset 0 0 0 4px #d2b583;pointer-events:none}
+#hint{position:absolute;bottom:calc(var(--bottom) + 157px);left:50%;transform:translateX(-50%);text-align:center;letter-spacing:.7px;font-size:12px;white-space:nowrap;padding:9px 17px;border-radius:22px;transition:opacity .25s}
+#fly{background:#863729;height:58px;width:58px;border-radius:50%;margin-left:auto;flex-direction:column;box-shadow:0 3px 12px #36211d38,inset 0 0 0 3px #863729,inset 0 0 0 4px #dcab6f}
+#fly span{font-size:12px;margin-top:2px}
+#guide{background:rgba(14,30,27,.69);display:flex;align-items:center;justify-content:center;padding:calc(var(--top) + 10px) calc(var(--right) + 12px) calc(var(--bottom) + 10px) calc(var(--left) + 12px)}
+#paper{width:100%;max-width:460px;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch;padding:19px;color:var(--pine);border:5px solid #faf2db;box-shadow:inset 0 0 0 1px #baa984,0 10px 42px #102d2940;background:#faf2df;border-radius:6px}
+header,footer{display:flex;justify-content:space-between;align-items:center}
+h2{font:normal 24px "Songti SC",serif;letter-spacing:4px}
+header i{color:#875038;font:italic 14px Georgia,serif}
+#close{color:var(--pine);border:1px solid #c5b390}
+#map{position:relative;margin:13px 0 8px;background:#ebdfc5;border:1px solid #cbb791;height:34vh;max-height:361px;min-height:205px;overflow:hidden}
+#map>svg{width:100%;height:100%;fill:#864637}
+#roads{fill:none;stroke:#fffaec;stroke-width:8}
+#blocks{fill:#bfab8b;stroke:#af9575;stroke-width:.65}
+#markers button{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;font:16px Georgia,serif;color:#fff8dc}
+#markers b{display:inline-block;background:#22473e;border:2px solid #fff7dc;border-radius:50%;height:33px;width:33px;line-height:29px;box-shadow:0 2px 4px #44241047}
+#markers [aria-current=true] b{background:#a23c2b}
+#here{position:absolute;pointer-events:none;width:12px;height:12px;background:#f9b02e;border:2px solid white;border-radius:50%;box-shadow:0 0 0 5px #db852c62;transform:translate(-50%,-50%)}
+#directory{display:flex;flex-wrap:wrap}
+#directory button{display:flex;align-items:center;width:50%;min-height:55px;border-bottom:1px solid #d6c7aa;white-space:nowrap;font-size:14px}
+#directory button[aria-current=true]{color:#993722;font-weight:bold}
+#directory i{font:italic 13px Georgia,serif;margin-right:7px;color:#9a553c}
+footer{font-size:12px;color:#7e7059;margin-top:14px}#studio{color:#8e392b}
+@media(max-width:440px){
+ .bottom{left:calc(var(--left) + 14px);right:calc(var(--right) + 16px)}
+ #stick{width:96px;height:96px}
+}
+@media(max-width:370px){
+ :root{--edge:10px}#stick{width:78px;height:78px}
+ #fly{height:49px;width:49px}#fly span{font-size:11px}
+ #paper{padding:11px}#directory button{font-size:12px;min-height:47px}#directory i{margin-right:4px}
+}
+@media(max-width:440px) and (max-height:620px){
+ #paper{padding:8px 11px}h2{font-size:20px}header i{display:none}
+ #map{height:28vh;min-height:152px;margin:5px 0}
+ #directory button{min-height:44px}
+ footer{margin-top:6px}
+}
+@media(min-width:850px) and (min-height:620px){
+ :root{--edge:32px}.bottom{bottom:calc(var(--bottom) + 35px)}
+ #paper{max-width:806px;display:grid;grid-template-columns:1.25fr 1fr;grid-column-gap:24px;padding:26px}
+ header,footer{grid-column:1/3}#map{height:364px;margin:20px 0 0}
+ #directory{margin-top:20px}#directory button{width:100%;min-height:43px}
+}
+@media(max-height:515px) and (min-width:540px){
+ #paper{max-width:760px;display:grid;grid-template-columns:40% 1fr;grid-column-gap:14px;padding:9px 15px}
+ header,footer{grid-column:1/3}#map{height:57vh;min-height:164px;margin:5px 0}
+ h2{font-size:19px}header i{display:none}footer{margin-top:4px}
+ #directory button{min-height:39px;font-size:12px}
+ #hint{bottom:calc(var(--bottom) + 88px)}.bottom{bottom:calc(var(--bottom) + 12px)}
+}
+@media(prefers-reduced-motion:reduce){#hint{transition:none}}
+@supports selector(:focus-visible){button:focus:not(:focus-visible){outline:none}}
