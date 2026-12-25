@@ -1,6 +1,10 @@
 # Christmas in the City · 圣诞的城市
 
 <p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/WiseWong6/christmas-in-the-city"><img src="https://img.shields.io/github/stars/WiseWong6/christmas-in-the-city?style=social" alt="Christmas in the City · GitHub Stars"></a>
   <br><br>
   <strong>WebGL 2</strong>　·　8 个街区　·　15 段镜头　·　24 个取景角度
@@ -12,7 +16,7 @@
   <a href="#进城走走">进城走走</a> ·
   <a href="#操作指南">操作指南</a> ·
   <a href="#源码导览">源码导览</a> ·
-  <a href="#关于作者">关于作者</a>
+  <a href="#关于我">关于我</a>
 </p>
 
 黄色电车从圣诞树前驶过。如果站到树下，转过身去，镜头背后又是什么样子？
@@ -20,8 +24,6 @@
 这是一座用 JavaScript 和 WebGL 2 画出来的意大利冬日小城。你可以花一分钟看完这部短片，也可以走进画面，过石桥，爬上积雪的台阶，等夜市亮灯。
 
 建筑、行人、河面的倒影和落雪都由浏览器实时绘制。取景器和漫游共用同一座城。
-
-*Watch a one-minute winter short, then step into the streets and explore on foot. Every scene is drawn in real time. Download the ZIP, extract it and open `index.html` in a WebGL 2 browser. The city runs offline.*
 
 ## 快速开始
 
@@ -80,7 +82,7 @@ git clone https://github.com/WiseWong6/christmas-in-the-city.git
 
 想看一座广场怎么从线稿变成彩色街景，可以在本地取景器地址末尾加上 `?frame=890`，回车后按空格播放。对应的代码在 [camera.js](camera.js) 的 `cue === 9` 分支。
 
-## 关于作者
+## 关于我
 
 我是 **@歪斯Wise**，平时分享 AI 创作、代码动画和视觉设计。想看更多作品和制作过程，可以在[小红书](https://www.xiaohongshu.com/user/profile/61f3ea4f000000001000db73)或 [X / Twitter](https://x.com/killthewhys) 关注我。
 
