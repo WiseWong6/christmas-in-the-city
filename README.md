@@ -88,9 +88,7 @@ git clone https://github.com/WiseWong6/christmas-in-the-city.git
   <img src="https://raw.githubusercontent.com/WiseWong6/wise-ppt/f975e988f9453a0f3ee56166b7d1ce595662ca64/assets/social/xiaohongshu-card.jpg" width="220" alt="歪斯Wise 的小红书名片，点击或扫码关注">
 </a>
 
-## Star 增长趋势 / Star History
-
-喜欢这座雪城，欢迎在[仓库首页](https://github.com/WiseWong6/christmas-in-the-city)右上角点一颗 **Star**，下次想回来逛逛就能找到它。
+## Star History
 
 <a href="https://www.star-history.com/?repos=WiseWong6%2Fchristmas-in-the-city&amp;type=date&amp;legend=top-left">
   <img src="https://api.star-history.com/svg?repos=WiseWong6/christmas-in-the-city&amp;type=date&amp;legend=top-left" width="100%" alt="Christmas in the City 的 GitHub Star 增长趋势">
