@@ -77,6 +77,10 @@ git clone https://github.com/WiseWong6/christmas-in-the-city.git
 
 想看一座广场怎么从线稿变成彩色街景，可以在本地取景器地址末尾加上 `?frame=890`，回车后按空格播放。对应的代码在 [camera.js](camera.js) 的 `cue === 9` 分支。
 
+## 许可 / License
+
+[MIT License](LICENSE) © 2026 Wise Wong
+
 ---
 
 [WiseWong6](https://github.com/WiseWong6) · [Wise PPT](https://github.com/WiseWong6/wise-ppt) · [Wise Motion](https://github.com/WiseWong6/wise-motion)
